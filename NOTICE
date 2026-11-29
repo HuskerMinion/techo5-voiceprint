@@ -1,0 +1,22 @@
+VoicePrint
+Copyright (c) 2026 HuskerMinion. MIT License (see LICENSE).
+
+This product includes a speaker-embedding model converted to ONNX from:
+
+  CAM++ (iic/speech_campplus_sv_en_voxceleb_16k), 3D-Speaker project, Alibaba
+  https://github.com/modelscope/3D-Speaker
+  https://modelscope.cn/models/iic/speech_campplus_sv_en_voxceleb_16k
+  Licensed under the Apache License, Version 2.0: http://www.apache.org/licenses/LICENSE-2.0
+  Converted to ONNX by VoicePrint (tools/export_onnx.py); the weights are otherwise unchanged.
+
+The model was trained by its authors on VoxCeleb2, a dataset of public YouTube video audio offered for
+research use, whose audio rights remain with the original owners. See MODELS.md.
+
+It also includes a score-normalization cohort (models/cohort-campplus_en.npy): one averaged speaker
+embedding per public speaker, made with the model above from clips of:
+
+  LibriSpeech ASR corpus (Panayotov, Chen, Povey, Khudanpur), https://www.openslr.org/12
+  Licensed under CC BY 4.0: https://creativecommons.org/licenses/by/4.0/
+  Common Voice (Mozilla), https://commonvoice.mozilla.org, CC0 1.0
+
+No audio from either set is included, and the vectors identify no one.

@@ -1,0 +1,12 @@
+# Home Assistant automation for VoicePrint enrollment.
+# During an enrollment step VoicePrint hands HA the text "VoicePrint reply" instead
+# of what was said, after putting the device's answer in input_text.voiceprint_reply
+# (which VoicePrint creates). This speaks that answer as it is.
+alias: VoicePrint replies
+description: Speaks VoicePrint's replies during voice enrollment
+mode: queued
+triggers:
+  - trigger: conversation
+    command: VoicePrint reply
+actions:
+  - set_conversation_response: "{{ states('input_text.voiceprint_reply') }}"

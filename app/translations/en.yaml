@@ -1,0 +1,21 @@
+configuration:
+  stt_host:
+    name: Speech-to-text host
+    description: Your real speech-to-text (Wyoming). For the Whisper app it is core-whisper.
+  stt_port:
+    name: Speech-to-text port
+    description: Its Wyoming port; 10300 for Whisper.
+  threshold:
+    name: Naming threshold
+    description: How sure VoicePrint must be before it names someone (raw cosine; with the normalized scores it ships with, this only matters as a fallback).
+  publish:
+    name: Speaker helpers
+    description: Keep a speaker helper per voice device up to date in Home Assistant.
+  threads:
+    name: Threads
+    description: CPU threads for the speaker model (default 2).
+  advertise:
+    name: Address for Home Assistant
+    description: Leave empty; set only if the setup page can't connect Home Assistant to VoicePrint.
+network:
+  10301/tcp: Wyoming speech-to-text, for a Home Assistant on another machine

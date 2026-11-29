@@ -1,0 +1,33 @@
+# VoicePrint as a Home Assistant app (HA OS or Supervised). Settings > Apps installs it from the
+# image below; a plain Docker install uses docker-compose.yml at the repository root instead.
+name: VoicePrint
+version: "0.1.0"
+slug: voiceprint
+description: Knows who is speaking to your voice devices, and tells Assist.
+url: https://github.com/HuskerMinion/techo5-voiceprint
+arch:
+  - aarch64
+  - amd64
+image: ghcr.io/huskerminion/voiceprint
+ingress: true
+ingress_port: 10302
+panel_icon: mdi:account-voice
+panel_title: VoicePrint
+homeassistant_api: true  # speaker helpers, device states, the setup page's steps
+hassio_api: true  # its own hostname, so the setup page can point HA's Wyoming entry at it
+ports:
+  10301/tcp: null  # Wyoming; Home Assistant itself reaches it inside, so it stays closed by default
+ports_description:
+  10301/tcp: Wyoming speech-to-text (only for a Home Assistant on another machine)
+options:
+  stt_host: core-whisper
+  stt_port: 10300
+  threshold: 0.45
+  publish: true
+schema:
+  stt_host: str
+  stt_port: port
+  threshold: float(0.2,0.9)
+  publish: bool
+  threads: int(1,8)?
+  advertise: str?

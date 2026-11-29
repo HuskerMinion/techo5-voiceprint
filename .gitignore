@@ -1,0 +1,13 @@
+recordings/
+enroll/
+*.wav
+*.flac
+*.onnx
+!models/campplus_en.onnx
+/data/
+.env
+__pycache__/
+.pytest_cache/
+models/*
+!models/campplus_en.onnx
+!models/cohort-campplus_en.npy

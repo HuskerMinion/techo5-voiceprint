@@ -1,0 +1,19 @@
+# VoicePrint beside Home Assistant. Copy to a folder, fill in the environment, then: docker compose up -d
+services:
+  voiceprint:
+    image: ghcr.io/huskerminion/voiceprint:0.1.0
+    # build: .  # to build it yourself from this folder instead
+    container_name: voiceprint
+    restart: unless-stopped
+    network_mode: host  # Home Assistant reaches VoicePrint at this machine's own address
+    volumes:
+      - ./data:/data
+    environment:
+      VOICEPRINT_STT_HOST: "192.168.1.20"     # your real speech-to-text (e.g. faster-whisper)
+      VOICEPRINT_STT_PORT: "10300"
+      VOICEPRINT_HA_URL: "http://192.168.1.10:8123"
+      VOICEPRINT_HA_TOKEN: "paste-a-long-lived-access-token"
+      VOICEPRINT_WEB_PASSWORD: ""             # set one to guard the web page (user "voiceprint")
+      # VOICEPRINT_PORT: "10301"              # VoicePrint's Wyoming port
+      # VOICEPRINT_WEB_PORT: "10302"
+      # VOICEPRINT_ADVERTISE: "192.168.1.30"  # if it picks the wrong address for itself

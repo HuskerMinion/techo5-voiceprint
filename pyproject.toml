@@ -1,0 +1,12 @@
+[project]
+name = "voiceprint"
+version = "0.0.1"
+description = "Knows who is speaking to a TECHO5 device: a Wyoming STT proxy for Home Assistant"
+license = "MIT"
+requires-python = ">=3.11"
+dependencies = ["wyoming>=1.5", "websockets>=12", "aiohttp>=3.9", "onnxruntime>=1.18", "onnx>=1.16", "numpy", "kaldi-native-fbank>=1.20"]
+
+[project.optional-dependencies]
+export = ["torch", "onnx"]
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
