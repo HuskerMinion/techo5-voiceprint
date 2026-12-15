@@ -46,3 +46,17 @@ async def test_as_an_app_only_the_ingress_proxy_reaches_the_page(tmp_path):
 def test_the_page_uses_relative_links():
     from voiceprint.web import PAGE
     assert 'fetch("/' not in PAGE and 'post("/' not in PAGE
+
+
+def test_the_page_script_has_valid_js_escaping():
+    import re
+    import shutil
+    import subprocess
+    from voiceprint.web import PAGE
+
+    assert r"assistant\'s" in PAGE
+    if node := shutil.which("node"):
+        m = re.search(r"<script>(.*?)</script>", PAGE, re.S)
+        assert m is not None
+        r = subprocess.run([node, "--check", "-"], input=m.group(1), text=True, capture_output=True)
+        assert r.returncode == 0, r.stderr
