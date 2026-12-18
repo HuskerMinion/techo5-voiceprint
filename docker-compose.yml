@@ -1,7 +1,7 @@
 # VoicePrint beside Home Assistant. Copy to a folder, fill in the environment, then: docker compose up -d
 services:
   voiceprint:
-    image: ghcr.io/huskerminion/voiceprint:0.1.0
+    image: ghcr.io/huskerminion/voiceprint:0.1.1
     # build: .  # to build it yourself from this folder instead
     container_name: voiceprint
     restart: unless-stopped

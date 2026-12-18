@@ -147,7 +147,7 @@ def make_app(store: Store, enrollment: Enrollment, devices: dict[str, str], cond
     return app
 
 
-PAGE = """<!doctype html>
+PAGE = r"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>VoicePrint</title>

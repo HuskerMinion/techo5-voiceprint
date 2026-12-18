@@ -43,6 +43,12 @@ async def test_as_an_app_only_the_ingress_proxy_reaches_the_page(tmp_path):
     await c.close()
 
 
+def test_the_script_keeps_its_escaped_quotes():
+    # a non-raw PAGE turned assistant\'s into a bare quote and the whole script failed to parse (#1)
+    from voiceprint.web import PAGE
+    assert "assistant\\'s" in PAGE
+
+
 def test_the_page_uses_relative_links():
     from voiceprint.web import PAGE
     assert 'fetch("/' not in PAGE and 'post("/' not in PAGE
